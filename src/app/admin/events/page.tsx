@@ -120,7 +120,7 @@ function AdminEventsContent() {
   };
 
   const handleCreateEvent = async () => {
-    if (!formData.title || !formData.date || !formData.location) {
+    if (!formData.title || !formData.description || !formData.date || !formData.location) {
       error("Please fill in all required fields");
       return;
     }
@@ -157,7 +157,7 @@ function AdminEventsContent() {
       setCreateImagePreview(null);
       success("Event created successfully");
     } catch (err) {
-      error("Failed to create event");
+      error(err instanceof Error ? err.message : "Failed to create event");
       console.error(err);
     }
   };
@@ -548,7 +548,7 @@ function AdminEventsContent() {
             />
           </div>
           <div>
-            <label className="block text-sm font-heading font-semibold text-slate mb-1">Description</label>
+            <label className="block text-sm font-heading font-semibold text-slate mb-1">Description *</label>
             <textarea
               className="w-full rounded-[4px] border border-gray-border bg-white px-3 py-2 font-body text-sm text-slate placeholder:text-gray-text focus:border-purple-vivid focus:ring-2 focus:ring-purple-vivid/15 focus:outline-none"
               placeholder="Event details..."
