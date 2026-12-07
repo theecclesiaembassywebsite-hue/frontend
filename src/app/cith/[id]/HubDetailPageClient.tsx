@@ -49,6 +49,7 @@ function HubDetailContent({ hubId }: { hubId: string }) {
   const [justRequested, setJustRequested] = useState(false);
   const [myHub, setMyHub] = useState<{ id: string; name: string } | null>(null);
   const [reassignReason, setReassignReason] = useState("");
+  const [joinAddress, setJoinAddress] = useState("");
   const { isAuthenticated } = useAuth();
   const { success, error } = useToast();
 
@@ -88,7 +89,11 @@ function HubDetailContent({ hubId }: { hubId: string }) {
     }
     setRequesting(true);
     try {
-      await cith.joinHub(hubId, isReassignment ? reassignReason.trim() : undefined);
+      await cith.joinHub(
+        hubId,
+        isReassignment ? reassignReason.trim() : undefined,
+        joinAddress.trim() || undefined,
+      );
       setJustRequested(true);
       success(
         isReassignment
@@ -258,6 +263,13 @@ function HubDetailContent({ hubId }: { hubId: string }) {
                           className="block w-full max-w-sm mx-auto mb-4 rounded-[6px] border border-[#E4E0EF] p-3 font-body text-sm text-[#241A42] focus:border-[#771996] focus:outline-none"
                         />
                       )}
+                      <textarea
+                        value={joinAddress}
+                        onChange={(e) => setJoinAddress(e.target.value)}
+                        placeholder="Your home address (so we can place you at the nearest meeting point) — leave blank to use your profile address"
+                        rows={2}
+                        className="block w-full max-w-sm mx-auto mb-4 rounded-[6px] border border-[#E4E0EF] p-3 font-body text-sm text-[#241A42] focus:border-[#771996] focus:outline-none"
+                      />
                       <Button
                         variant="primary"
                         onClick={handleRequestJoin}

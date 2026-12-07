@@ -780,10 +780,10 @@ export const cith = {
   getHub: (id: string) =>
     fetchAPI<any>(`/cith/hubs/${id}`, { noAuth: true }),
 
-  joinHub: (id: string, reason?: string) =>
+  joinHub: (id: string, reason?: string, address?: string) =>
     fetchAPI<{ success: boolean }>(`/cith/hubs/${id}/join`, {
       method: "POST",
-      body: JSON.stringify({ reason }),
+      body: JSON.stringify({ reason, address }),
     }),
 
   getMyHubJoinRequests: () => fetchAPI<any[]>("/cith/my-hub/join-requests"),

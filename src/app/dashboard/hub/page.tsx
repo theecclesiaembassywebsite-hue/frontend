@@ -206,6 +206,11 @@ function HubDashboardContent() {
                           Reason: {r.reason}
                         </p>
                       )}
+                      {r.address && (
+                        <p className="font-body text-xs text-gray-text mb-2">
+                          Address: {r.address}
+                        </p>
+                      )}
                       {r.hub?.meetingPoints?.length > 0 && (
                         <select
                           className="mb-2 w-full rounded-[4px] border border-gray-border bg-white px-2 py-1.5 font-body text-xs text-slate focus:border-purple-vivid focus:outline-none"

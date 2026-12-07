@@ -562,6 +562,11 @@ function AdminCITHContent() {
                     Reason: {req.reason}
                   </p>
                 )}
+                {req.address && (
+                  <p className="font-body text-xs text-gray-text mt-1">
+                    <MapPin size={12} className="inline mr-1" />Address: {req.address}
+                  </p>
+                )}
                 {req.hub?.meetingPoints?.length > 0 && (
                   <select
                     className="mt-2 w-full max-w-xs rounded-[4px] border border-gray-border bg-white px-2 py-1.5 font-body text-xs text-slate focus:border-purple-vivid focus:outline-none"
