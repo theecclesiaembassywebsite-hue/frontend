@@ -145,7 +145,7 @@ function AdminEventsContent() {
         date: formData.date,
         time: formData.time,
         location: formData.location,
-        maxCapacity: parseInt(formData.capacity) || 100,
+        maxCapacity: formData.capacity ? parseInt(formData.capacity) : undefined,
         eventType: formData.eventType,
         requiresRegistration: formData.requiresRegistration,
         ...(imageUrl ? { imageUrl } : {}),
@@ -293,9 +293,9 @@ function AdminEventsContent() {
           <TableBody className="divide-y divide-gray-border">
             {filteredEvents.map((e) => {
               const registered = e._count?.registrations || 0;
-              const capacity = e.maxCapacity || 100;
+              const capacity = e.maxCapacity;
               const status = deriveStatus(e.date);
-              const fillPercent = Math.round((registered / capacity) * 100);
+              const fillPercent = capacity ? Math.round((registered / capacity) * 100) : 0;
               return (
                 <TableRow key={e.id} className="border-gray-border hover:bg-off-white/50">
                   <TableCell className="px-4 py-3">
@@ -321,7 +321,7 @@ function AdminEventsContent() {
                           style={{ width: `${Math.min(fillPercent, 100)}%` }}
                         />
                       </div>
-                      <span className="font-heading text-xs font-semibold text-slate">{registered}/{capacity}</span>
+                      <span className="font-heading text-xs font-semibold text-slate">{registered}/{capacity ?? "∞"}</span>
                     </div>
                   </TableCell>
                   <TableCell className="px-4 py-3">
@@ -406,7 +406,7 @@ function AdminEventsContent() {
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <p className="text-xs font-heading font-semibold text-gray-text uppercase tracking-wider mb-1">Registrations</p>
-                <p className="font-body text-sm text-slate">{viewingEvent._count?.registrations || 0} / {viewingEvent.maxCapacity || 100}</p>
+                <p className="font-body text-sm text-slate">{viewingEvent._count?.registrations || 0} / {viewingEvent.maxCapacity ?? "∞"}</p>
               </div>
               <div>
                 <p className="text-xs font-heading font-semibold text-gray-text uppercase tracking-wider mb-1">Status</p>
@@ -560,7 +560,7 @@ function AdminEventsContent() {
           <div>
             <label className="block text-sm font-heading font-semibold text-slate mb-1">Date</label>
             <input
-              type="datetime-local"
+              type="date"
               className="w-full rounded-[4px] border border-gray-border bg-white px-3 py-2 font-body text-sm text-slate focus:border-purple-vivid focus:ring-2 focus:ring-purple-vivid/15 focus:outline-none"
               value={formData.date}
               onChange={(e) => setFormData({ ...formData, date: e.target.value })}
