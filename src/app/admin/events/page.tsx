@@ -305,7 +305,7 @@ function AdminEventsContent() {
                     </div>
                   </TableCell>
                   <TableCell className="px-4 py-3">
-                    <p className="font-body text-sm text-slate">{e.date}</p>
+                    <p className="font-body text-sm text-slate">{e.date ? new Date(e.date).toLocaleDateString() : "N/A"}</p>
                   </TableCell>
                   <TableCell className="px-4 py-3">
                     <div className="flex items-center gap-1">
