@@ -195,7 +195,7 @@ function AdminEventsContent() {
         date: editFormData.date,
         time: editFormData.time,
         location: editFormData.location,
-        maxCapacity: editFormData.maxCapacity ? parseInt(editFormData.maxCapacity) : undefined,
+        maxCapacity: editFormData.maxCapacity ? parseInt(editFormData.maxCapacity) : null,
         requiresRegistration: editFormData.requiresRegistration,
         ...(imageUrl ? { imageUrl } : {}),
       });
