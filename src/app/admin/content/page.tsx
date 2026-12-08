@@ -42,6 +42,8 @@ type ContentItem = {
   excerpt?: string;
   category?: string;
   imageUrl?: string;
+  featuredImg?: string;
+  tags?: string[];
   slug?: string;
   type: "BLOG" | "ANNOUNCEMENT";
   status: "PUBLISHED" | "DRAFT";
@@ -54,8 +56,13 @@ type BlogFormData = {
   content: string;
   excerpt: string;
   category: string;
-  imageUrl: string;
+  featuredImg: string;
+  // Comma-separated in the UI; split into an array before it goes to the API.
+  tags: string;
 };
+
+const tagsToArray = (tags: string) =>
+  tags.split(",").map((t) => t.trim()).filter(Boolean);
 
 type AnnouncementFormData = {
   title: string;
@@ -72,11 +79,11 @@ function AdminContentContent() {
 
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [createType, setCreateType] = useState("ANNOUNCEMENT");
-  const [blogForm, setBlogForm] = useState<BlogFormData>({ title: "", content: "", excerpt: "", category: "Teaching", imageUrl: "" });
+  const [blogForm, setBlogForm] = useState<BlogFormData>({ title: "", content: "", excerpt: "", category: "Teaching", featuredImg: "", tags: "" });
   const [announcementForm, setAnnouncementForm] = useState<AnnouncementFormData>({ title: "", content: "" });
 
   const [editItem, setEditItem] = useState<ContentItem | null>(null);
-  const [editBlogForm, setEditBlogForm] = useState<BlogFormData>({ title: "", content: "", excerpt: "", category: "Teaching", imageUrl: "" });
+  const [editBlogForm, setEditBlogForm] = useState<BlogFormData>({ title: "", content: "", excerpt: "", category: "Teaching", featuredImg: "", tags: "" });
   const [editAnnouncementForm, setEditAnnouncementForm] = useState<AnnouncementFormData>({ title: "", content: "" });
 
   const { success, error } = useToast();
@@ -140,11 +147,11 @@ function AdminContentContent() {
           error("Please fill in title and content");
           return;
         }
-        const newItem = await blog.createBlogPost(blogForm);
+        const newItem = await blog.createBlogPost({ ...blogForm, tags: tagsToArray(blogForm.tags) });
         setContentItems([{ ...newItem, type: "BLOG", status: "PUBLISHED" }, ...contentItems]);
       }
       setShowCreateModal(false);
-      setBlogForm({ title: "", content: "", excerpt: "", category: "Teaching", imageUrl: "" });
+      setBlogForm({ title: "", content: "", excerpt: "", category: "Teaching", featuredImg: "", tags: "" });
       setAnnouncementForm({ title: "", content: "" });
       success("Content created");
     } catch {
@@ -162,7 +169,8 @@ function AdminContentContent() {
         content: item.content || "",
         excerpt: item.excerpt || "",
         category: item.category || "Teaching",
-        imageUrl: item.imageUrl || "",
+        featuredImg: item.featuredImg || "",
+        tags: (item.tags || []).join(", "),
       });
     } else {
       setEditAnnouncementForm({ title: item.title, content: item.content || "" });
@@ -173,7 +181,7 @@ function AdminContentContent() {
     if (!editItem) return;
     try {
       if (editItem.type === "BLOG") {
-        const updated = await blog.updateBlogPost(editItem.id, editBlogForm);
+        const updated = await blog.updateBlogPost(editItem.id, { ...editBlogForm, tags: tagsToArray(editBlogForm.tags) });
         setContentItems(contentItems.map((c) => c.id === editItem.id ? { ...c, ...updated, type: "BLOG" } : c));
       } else {
         const updated = await announcements.updateAnnouncement(editItem.id, editAnnouncementForm);
@@ -373,7 +381,10 @@ function AdminContentContent() {
                 <textarea className={inputCls} rows={2} placeholder="Short summary shown in listing" value={blogForm.excerpt} onChange={(e) => setBlogForm({ ...blogForm, excerpt: e.target.value })} />
               </Field>
               <Field label="Image URL (optional)">
-                <input className={inputCls} placeholder="https://..." value={blogForm.imageUrl} onChange={(e) => setBlogForm({ ...blogForm, imageUrl: e.target.value })} />
+                <input className={inputCls} placeholder="https://..." value={blogForm.featuredImg} onChange={(e) => setBlogForm({ ...blogForm, featuredImg: e.target.value })} />
+              </Field>
+              <Field label="Tags (comma-separated, optional)">
+                <input className={inputCls} placeholder="faith, prayer, community" value={blogForm.tags} onChange={(e) => setBlogForm({ ...blogForm, tags: e.target.value })} />
               </Field>
               <Field label="Content">
                 <textarea className={inputCls} rows={8} placeholder="Write your post here..." value={blogForm.content} onChange={(e) => setBlogForm({ ...blogForm, content: e.target.value })} />
@@ -415,7 +426,10 @@ function AdminContentContent() {
                   <textarea className={inputCls} rows={2} value={editBlogForm.excerpt} onChange={(e) => setEditBlogForm({ ...editBlogForm, excerpt: e.target.value })} />
                 </Field>
                 <Field label="Image URL">
-                  <input className={inputCls} placeholder="https://..." value={editBlogForm.imageUrl} onChange={(e) => setEditBlogForm({ ...editBlogForm, imageUrl: e.target.value })} />
+                  <input className={inputCls} placeholder="https://..." value={editBlogForm.featuredImg} onChange={(e) => setEditBlogForm({ ...editBlogForm, featuredImg: e.target.value })} />
+                </Field>
+                <Field label="Tags (comma-separated)">
+                  <input className={inputCls} placeholder="faith, prayer, community" value={editBlogForm.tags} onChange={(e) => setEditBlogForm({ ...editBlogForm, tags: e.target.value })} />
                 </Field>
                 <Field label="Content">
                   <textarea className={inputCls} rows={10} value={editBlogForm.content} onChange={(e) => setEditBlogForm({ ...editBlogForm, content: e.target.value })} />

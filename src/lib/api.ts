@@ -1172,7 +1172,8 @@ export const blog = {
     content: string;
     excerpt?: string;
     category?: string;
-    imageUrl?: string;
+    featuredImg?: string;
+    tags?: string[];
   }) =>
     fetchAPI<any>("/blog", {
       method: "POST",
@@ -1184,7 +1185,8 @@ export const blog = {
     content?: string;
     excerpt?: string;
     category?: string;
-    imageUrl?: string;
+    featuredImg?: string;
+    tags?: string[];
   }) =>
     fetchAPI<any>(`/blog/${id}`, {
       method: "PUT",
