@@ -180,7 +180,10 @@ function AdminResourcesContent() {
           setAudioSermons(audioSermons.map((r) => (r.id === editingResource.id ? updated : r)));
           break;
         case "library":
-          updated = await media.updateLibraryResource(editingResource.id, editFormData);
+          updated = await media.updateLibraryResource(editingResource.id, {
+            ...editFormData,
+            isFree: editFormData.isFree === "true",
+          });
           setLibraryResources(libraryResources.map((r) => (r.id === editingResource.id ? updated : r)));
           break;
         case "music":
