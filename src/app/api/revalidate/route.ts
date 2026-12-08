@@ -7,7 +7,7 @@ import { timingSafeEqual } from "node:crypto";
 // immediately instead of waiting out the time-based revalidate window:
 //   POST /api/revalidate  { "tags": ["service-schedule"] }
 //   Authorization: Bearer $REVALIDATE_SECRET
-const ALLOWED_TAGS = new Set(["service-schedule", "announcements"]);
+const ALLOWED_TAGS = new Set(["service-schedule", "announcements", "events"]);
 
 const safeEqual = (a: string, b: string) => {
   const left = Buffer.from(a);

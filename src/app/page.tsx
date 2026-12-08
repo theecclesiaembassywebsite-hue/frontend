@@ -2,7 +2,7 @@ import HeroSection from "@/components/home/HeroSection";
 import ServiceSchedule from "@/components/home/ServiceSchedule";
 import CITHSection from "@/components/home/CITHSection";
 import QuickLinks from "@/components/home/QuickLinks";
-import Announcements from "@/components/home/Announcements";
+import UpcomingEvents from "@/components/home/UpcomingEvents";
 import LatestMessage from "@/components/home/LatestMessage";
 import { fetchPublicData } from "@/lib/server-api";
 
@@ -12,9 +12,9 @@ import { fetchPublicData } from "@/lib/server-api";
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [schedule, announcements] = await Promise.all([
+  const [schedule, upcomingEvents] = await Promise.all([
     fetchPublicData<any[]>("/service-schedule", ["service-schedule"]),
-    fetchPublicData<any[]>("/announcements", ["announcements"]),
+    fetchPublicData<any[]>("/events", ["events"]),
   ]);
 
   return (
@@ -23,7 +23,7 @@ export default async function HomePage() {
       <ServiceSchedule initialServices={schedule} />
       <QuickLinks />
       <CITHSection />
-      <Announcements initialAnnouncements={announcements} />
+      <UpcomingEvents initialEvents={upcomingEvents} />
       <LatestMessage />
     </>
   );
