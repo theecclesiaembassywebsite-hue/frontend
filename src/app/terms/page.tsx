@@ -19,7 +19,7 @@ export const metadata: Metadata = buildMetadata({
  * stores links here from its sign-up screen, and app store reviewers follow it.
  */
 
-const LAST_REVIEWED = "19 August 2026";
+const LAST_REVIEWED = "27 December 2026";
 
 const accountRules = [
   "Give accurate details when you register, and keep your email address current — it is how we verify a password reset or a deletion request.",
@@ -66,9 +66,8 @@ const givingTerms = [
 ];
 
 // Course fees, event fees and priced library books pay for a place or for
-// access, so they are not gifts and get terms of their own. Words in
-// square brackets are policy choices the church has to make before this goes
-// live; keep them in step with what the finance team actually does.
+// access, so they are not gifts and get terms of their own. Keep the refund
+// window and timing in step with what the finance team actually does.
 const purchaseTerms = [
   {
     title: "What you are paying for",
@@ -83,7 +82,7 @@ const purchaseTerms = [
   {
     title: "If you cancel",
     detail:
-      "To cancel a course or event place, contact us. If you cancel at least [number of days] days before it starts, we refund [the full fee]. After that, [no refund is due / we refund part of the fee].",
+      "To cancel a course or event place, contact us. If you cancel at least 30 days before it starts, we refund the full fee. After that, a refund is not normally due, though in rare cases we may refund part of the fee.",
   },
   {
     title: "If we cancel or change it",
@@ -98,7 +97,7 @@ const purchaseTerms = [
   {
     title: "Refunds and receipts",
     detail:
-      "Refunds go back the way you paid, within [number of days] working days of being agreed. [A receipt is emailed to the address on your account for each payment.]",
+      "Refunds go back the way you paid, within 20 working days of being agreed. We email a receipt for some payments but not all, so please keep your own payment confirmation.",
   },
 ];
 
