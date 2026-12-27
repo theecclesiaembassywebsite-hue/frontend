@@ -93,7 +93,7 @@ const purchaseTerms = [
   {
     title: "Library books",
     detail:
-      "A book you buy stays on your account and opens in the website and the apps. Because it opens straight away, [we do not refund a book once it has been opened], unless it is faulty or you were charged in error.",
+      "A book you buy stays on your account and opens in the website and the apps. Because it opens straight away, the purchase is final once the book is delivered, unless you were charged in error or the law requires otherwise.",
   },
   {
     title: "Refunds and receipts",
