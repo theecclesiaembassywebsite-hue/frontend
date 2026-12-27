@@ -10,7 +10,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Terms of Use",
   description:
-    "The terms that apply when you use The Ecclesia Embassy website and mobile app: your account, giving, what you post, and how disputes are handled.",
+    "The terms that apply when you use The Ecclesia Embassy website and mobile app: your account, giving, paying for courses, events and books, what you post, and how disputes are handled.",
   path: "/terms",
 });
 
@@ -41,7 +41,7 @@ const givingTerms = [
   {
     title: "Gifts are voluntary",
     detail:
-      "Everything given through this platform is a voluntary gift to the church, not a purchase or a subscription to a service.",
+      "Tithes, offerings, seeds and other gifts given through this platform are voluntary gifts to the church, not a purchase or a subscription to a service. Course fees, event fees and library books are different: they pay for something, and the next section covers them.",
   },
   {
     title: "Payments are handled elsewhere",
@@ -62,6 +62,43 @@ const givingTerms = [
     title: "Receipts",
     detail:
       "A receipt is issued for each completed gift to the email on the account, or to the address given if you gave as a guest.",
+  },
+];
+
+// Course fees, event fees and priced library books pay for a place or for
+// access, so they are not gifts and get terms of their own. Words in
+// square brackets are policy choices the church has to make before this goes
+// live; keep them in step with what the finance team actually does.
+const purchaseTerms = [
+  {
+    title: "What you are paying for",
+    detail:
+      "A course or event fee pays for your place on that course or at that event. A library book pays for access to that digital book on your account. The price is shown before you register or buy, including any discount running at the time, and that is the price you pay.",
+  },
+  {
+    title: "How you pay",
+    detail:
+      "Event fees and library books are paid through Paystack. Course fees are paid by bank transfer after you register, using the details we email you. Your place is confirmed once we receive the payment.",
+  },
+  {
+    title: "If you cancel",
+    detail:
+      "To cancel a course or event place, contact us. If you cancel at least [number of days] days before it starts, we refund [the full fee]. After that, [no refund is due / we refund part of the fee].",
+  },
+  {
+    title: "If we cancel or change it",
+    detail:
+      "If we cancel a course or event, or move it to a date you cannot make, we refund the fee in full.",
+  },
+  {
+    title: "Library books",
+    detail:
+      "A book you buy stays on your account and opens in the website and the apps. Because it opens straight away, [we do not refund a book once it has been opened], unless it is faulty or you were charged in error.",
+  },
+  {
+    title: "Refunds and receipts",
+    detail:
+      "Refunds go back the way you paid, within [number of days] working days of being agreed. [A receipt is emailed to the address on your account for each payment.]",
   },
 ];
 
@@ -187,6 +224,26 @@ export default function TermsOfUsePage() {
 
       <SectionWrapper variant="paper">
         <SectionIntro
+          eyebrow="Courses, events and books"
+          title="When you pay for something"
+          description="Unlike a gift, a fee buys a place or access, so these are the terms of that purchase."
+        />
+
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {purchaseTerms.map((item) => (
+            <div
+              key={item.title}
+              className="h-full rounded-[26px] border border-slate/8 bg-white p-7"
+            >
+              <h3 className="font-heading text-lg font-bold text-slate">{item.title}</h3>
+              <p className="mt-3 font-body text-sm leading-7 text-gray-text">{item.detail}</p>
+            </div>
+          ))}
+        </div>
+      </SectionWrapper>
+
+      <SectionWrapper variant="white">
+        <SectionIntro
           eyebrow="Content"
           title="Ours, yours, and what each of us may do"
         />
@@ -201,7 +258,7 @@ export default function TermsOfUsePage() {
         </div>
       </SectionWrapper>
 
-      <SectionWrapper variant="white" width="narrow">
+      <SectionWrapper variant="paper" width="narrow">
         <SectionIntro
           eyebrow="The legal tail"
           title="Availability, liability and disputes"
