@@ -52,10 +52,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Backend-dependent entries degrade to "just the static routes" rather
   // than failing the whole sitemap (and the build, since this runs at build
-  // time) when the API is unreachable.
+  // time) when the API is unreachable. A rejected fetch hits .catch(), but a
+  // backend that never responds just hangs — race it against a timeout too,
+  // or a cold/unreachable API stalls the build until Next's own 60s x 3
+  // per-route retry gives up and fails it.
+  const withTimeout = <T>(promise: Promise<T>, ms: number): Promise<T> =>
+    new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error("sitemap fetch timed out")), ms);
+      promise.then(
+        (value) => { clearTimeout(timer); resolve(value); },
+        (err) => { clearTimeout(timer); reject(err); }
+      );
+    });
+
   const [blogEntries, eventEntries] = await Promise.all([
-    blog
-      .getPosts(100, 0)
+    withTimeout(blog.getPosts(100, 0), 8_000)
       .then((posts: any[]) =>
         posts.map((post) => ({
           url: `${SITE_URL}/blog/${post.slug}`,
@@ -65,8 +76,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         }))
       )
       .catch(() => []),
-    events
-      .getEvents(50, 0)
+    withTimeout(events.getEvents(50, 0), 8_000)
       .then((items: any[]) =>
         items.map((event) => ({
           url: `${SITE_URL}/events/${event.slug ?? event.id}`,
